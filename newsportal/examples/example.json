@@ -1,0 +1,87 @@
+{
+    "user":
+        [
+            {"username": "Alexander", "user_id": 1 },
+            {"username": "Lisa", "user_id": 1 }
+        ],
+    "author":
+        [ {"name": "AlexFree", "user": "Alexander"},
+          {"name": "LizzieSimpson", "user": "Lisa"}
+    
+    
+        ],
+    "category":
+        [ 
+          {"name": "Экономика"}, 
+          {"name": "Бизнес"}, 
+          
+          {"name": "Здоровье"},  
+          {"name": "Информационные технологии"}
+          
+        ],
+
+    "content":
+        [
+            {"title": "Вы можете похудеть и накачаться даже если у вас нет времени.",
+             "ref":"project_django/newsportal/examples/text_1.txt",
+             "type": "info",
+             "category":["Здоровье"],
+             "author":"AlexFree",
+             "text_id": 1},
+
+             {"title": "У Счётной палаты появились вопросы по IT-закупкам Минфина и Федерального казначейства",
+             "ref": "project_django/newsportal/examples/text_2.txt" ,
+             "type": "news",
+             "category":["Экономика", "Бизнес"],
+             "author":"LizzieSimpson",
+             "text_id": 2},
+
+             {"title": "Как выбрать самый безопасный мессенджер",
+             "ref": "project_django/newsportal/examples/text_4.txt" ,
+             "type": "info",
+             "category":["Информационная безопасность", "Мессенджеры"],
+             "author":"AlexFree",
+             "text_id": 4}
+        ],    
+
+    "comments":
+        [
+          {"id": 1, 
+           "text_id": 3,
+           "author":"blik13",
+           "ref":"project_django/newsportal/examples/comment_1.txt"},
+
+           {"id": 2, 
+           "text_id": 2,
+           "author":"rPman",
+           "ref":"project_django/newsportal/examples/comment_2.txt"},
+
+           {"id": 3, 
+           "text_id": 2,
+           "author":"dTi",
+           "ref":"project_django/newsportal/examples/comment_3.txt"},
+
+           {"id": 4, 
+           "text_id": 1,
+           "author":"say_TT_plz",
+           "ref":"project_django/newsportal/examples/comment_4.txt"}
+
+           
+           ]
+
+    [
+        {
+          "id": 1,
+          "productName": "Ноутбук",
+          "price": 59999,
+          "inStock": true
+        },
+        {
+          "id": 2,
+          "productName": "Мышь беспроводная",
+          "price": 1299,
+          "inStock": false
+        }
+      ]
+
+}

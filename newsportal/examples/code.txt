@@ -1,0 +1,64 @@
+user_1 = User.objects.create_user(username = "Alexander")
+user_2 = User.objects.create_user(username = "Lisa")
+
+# Пользователи - авторы комментариев
+user_3 = User.objects.create_user(username = "blik13")
+user_4 = User.objects.create_user(username = "rPman")
+user_5 = User.objects.create_user(username = "dTi")
+
+#2.Создать два объекта модели Author, связанные с пользователями.
+author_1 = Author.objects.create(full_name = "AlexFree", age = 53, user = user_1)
+author_2 = Author.objects.create(full_name = "LizzieSimpson", age = 45, user = user_2)
+
+#3.Добавить 4 категории в модель Category.
+ctg_1 = Category.objects.create(name = "Экономика")
+ctg_2 = Category.objects.create(name = "Бизнес")
+ctg_3 = Category.objects.create(name = "Здоровье")
+ctg_4 = Category.objects.create(name = "Информационные технологии")
+
+#4.Добавить 2 статьи и 1 новость.
+text_1 = Post.objects.create(type = 2, author = author_1, file_name = "text_1.txt")
+text_2 = Post.objects.create(type = 1, author = author_2, file_name = "text_2.txt")
+text_3 = Post.objects.create(type = 2, author = author_1, file_name = "text_3.txt")
+
+#5.Присвоить им категории (как минимум в одной статье/новости должно быть не меньше 2 категорий).
+PostCategory.objects.create(post = text_1, category = ctg_3)
+PostCategory.objects.create(post = text_2, category = ctg_1)
+PostCategory.objects.create(post = text_2, category = ctg_2)
+PostCategory.objects.create(post = text_3, category = ctg_4)
+
+#6.Создать как минимум 4 комментария к разным объектам модели Post (в каждом объекте должен быть как минимум один комментарий).
+comt_1 = Comment.objects.create(file_name = "comment_1.txt", post = text_3, user = user_3)
+comt_2 = Comment.objects.create(file_name = "comment_2.txt", post = text_2, user = user_4)
+comt_3 = Comment.objects.create(file_name = "comment_3.txt", post = text_2, user = user_5)
+comt_4 = Comment.objects.create(file_name = "comment_4.txt", post = text_1, user = user_1)
+
+#7.Применяя функции like() и dislike() к статьям/новостям и комментариям, скорректировать рейтинги этих объектов.
+# Ставим случайные лайк/дизлайк постам.
+self.random_like_dislike(cls_name = 'Post', n = 10, random_choice_list = ['dislike', 'like', 'like', 'like'] )
+# Ставим случайные лайк/дизлайк комментариям.
+self.random_like_dislike(cls_name = 'Comment', n = 20, random_choice_list = ['dislike', 'like', 'like', ] )
+
+
+#8.Обновить рейтинги пользователей.
+self.update_rating_all(self)
+
+#9.Вывести username и рейтинг лучшего пользователя (применяя сортировку и возвращая поля первого объекта).
+author_max = Author.objects.order_by('-rating').first()
+print(f"Пользователь с макс. рейтингом - {author_max.user.username}, рейтинг - {author_max.rating}")
+
+#9.Вывести дату добавления, username автора, рейтинг, заголовок и превью лучшей статьи, основываясь на лайках/дислайках к этой статье.
+post_max = Post.objects.order_by('-rating').first()
+print (f"Пост с максимальным рейтингом")
+print(f"дата {post_max.created_at},добавил {post_max.author.user.username}, рейтинг {post_max.rating}\n")
+print(f"'{post_max.title}'\n")
+print(f"{post_max.preview()}")
+
+#10.Вывести все комментарии (дата, пользователь, рейтинг, текст) к этой статье.
+cmt_list = [f"дата: {q.created_at}, добавил {q.user.username},\ рейтинг {q.rating}\n\
+            {q.content}" for q  in post_max.comments.all()]
+
+print(f"Комментарии к посту :")
+print('\n'.join(cmt_list))
+
+    

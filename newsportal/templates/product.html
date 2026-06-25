@@ -1,0 +1,18 @@
+<!--  наследуемся от шаблона default.html, который мы создавали для flatpages -->
+{% extends 'flatpages/default.html' %}
+{% load custom_filters %}
+
+<!-- Название у нас будет Product -->
+{% block title %}
+Post
+{% endblock title %}
+
+
+
+{% block content %}
+   <h2>{{ post.title }}</h2>
+   <h3>Дата публикации: {{ post.created_at |date:'M d Y'}}</h3>
+   <hr>
+   <p style="width: 60%">{{ post.content|censor }}</p>
+  
+{% endblock content %}
